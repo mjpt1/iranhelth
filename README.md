@@ -1,36 +1,162 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ایران‌هلث | IranHealth
 
-## Getting Started
+پلتفرم جامع **گردشگری درمانی ایران** — معرفی خدمات پزشکی، جست‌وجوی درمان و فرم مشاوره.
 
-First, run the development server:
+> وب‌اپلیکیشن فارسی و راست‌به‌چپ (RTL) با تم سبز، ساخته‌شده با Next.js.
+
+---
+
+## وضعیت پروژه
+
+| بخش | وضعیت |
+|-----|--------|
+| پنل کاربری (`/panel`) | ✅ آماده |
+| سایت عمومی (لندینگ، خدمات، جست‌وجو، مشاوره) | ⏳ در انتظار تأیید برای تکمیل |
+
+---
+
+## امکانات پنل کاربری
+
+- **داشبورد** — خلاصه آمار، مشاوره‌های پیش‌رو، درخواست‌های درمان و فعالیت‌های اخیر
+- **مشاوره‌ها** — لیست جلسات آنلاین / حضوری با وضعیت تأیید
+- **درخواست‌های درمان** — پیگیری پرونده و پیشرفت درمان
+- **مدارک پزشکی** — آپلود و مدیریت فایل‌های پزشکی
+- **پیام‌ها** — ارتباط با پزشک، بیمارستان و پشتیبانی
+- **پروفایل** — اطلاعات شخصی، تماس و تنظیمات حریم خصوصی
+
+داده‌های فعلی نمونه (mock) هستند و برای نمایش UI پنل استفاده می‌شوند.
+
+---
+
+## مسیرهای اصلی
+
+| مسیر | توضیح |
+|------|--------|
+| `/` | صفحه ورود موقت به پروژه |
+| `/panel` | داشبورد کاربری |
+| `/panel/consultations` | مشاوره‌ها |
+| `/panel/treatments` | درخواست‌های درمان |
+| `/panel/documents` | مدارک پزشکی |
+| `/panel/messages` | پیام‌ها |
+| `/panel/profile` | پروفایل |
+
+سرور توسعه روی **پورت ۸۰۰۰** اجرا می‌شود:
+
+- صفحه اصلی: http://localhost:8000  
+- پنل کاربری: http://localhost:8000/panel  
+
+---
+
+## تکنولوژی‌ها
+
+- **Next.js 16** (App Router)
+- **React 19** + TypeScript
+- **Tailwind CSS 4**
+- **Vazirmatn** (فونت فارسی)
+- **lucide-react** (آیکون‌ها)
+- **clsx** / **tailwind-merge** / **class-variance-authority**
+
+---
+
+## پیش‌نیازها
+
+- [Node.js](https://nodejs.org/) نسخه ۱۸ یا بالاتر
+- npm (همراه Node نصب می‌شود)
+
+---
+
+## راه‌اندازی
+
+### ۱) کلون
+
+```bash
+git clone https://github.com/mjpt1/iranhelth.git
+cd iranhelth
+```
+
+### ۲) نصب وابستگی‌ها
+
+```bash
+npm install
+```
+
+در ویندوز اگر نصب مشکل داشت، می‌توانید از اسکریپت کمکی استفاده کنید:
+
+```bat
+install.bat
+```
+
+### ۳) اجرای توسعه
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سپس مرورگر را باز کنید:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+**http://localhost:8000/panel**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### سایر دستورات
 
-## Learn More
+```bash
+npm run build   # ساخت نسخه production
+npm run start   # اجرای نسخه build شده روی پورت 8000
+npm run lint    # بررسی ESLint
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ساختار پروژه
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```text
+iranhelth/
+├── public/                 # فایل‌های استاتیک
+├── src/
+│   ├── app/
+│   │   ├── page.tsx        # صفحه اصلی موقت
+│   │   ├── layout.tsx      # layout ریشه (RTL + فارسی)
+│   │   └── panel/          # پنل کاربری
+│   │       ├── page.tsx            # داشبورد
+│   │       ├── consultations/      # مشاوره‌ها
+│   │       ├── treatments/         # درخواست‌های درمان
+│   │       ├── documents/          # مدارک
+│   │       ├── messages/           # پیام‌ها
+│   │       └── profile/            # پروفایل
+│   ├── components/
+│   │   ├── panel/          # سایدبار، هدر، کارت آمار و ...
+│   │   └── ui/             # دکمه، کارت، badge و ...
+│   ├── data/
+│   │   └── mock-data.ts    # داده‌های نمونه
+│   └── lib/
+│       └── utils.ts        # توابع کمکی
+├── install.bat             # نصب آسان در ویندوز
+├── package.json
+└── README.md
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## نقشه راه
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [x] اسکلت Next.js + تم سبز + RTL فارسی
+- [x] پنل کاربری چندبخشی
+- [ ] سایت عمومی: معرفی خدمات پزشکی
+- [ ] جست‌وجوی درمان
+- [ ] فرم مشاوره عمومی
+- [ ] اتصال به API واقعی / احراز هویت
+
+---
+
+## مشارکت
+
+پیشنهادها و Pull Requestها خوش‌آمد هستند.
+
+---
+
+## لایسنس
+
+پروژه خصوصی توسعه شخصی — همه حقوق محفوظ است مگر خلاف آن اعلام شود.
+
+---
+
+**مخزن:** [github.com/mjpt1/iranhelth](https://github.com/mjpt1/iranhelth)
